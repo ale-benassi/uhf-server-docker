@@ -113,7 +113,7 @@ The following environment variables can be configured in `docker-compose.yml`:
 - **DB_PATH**: Path to database file (default: `/var/lib/uhf-server/db.json`)
 - **LOG_LEVEL**: Logging verbosity (default: `INFO`) - (DEBUG, INFO, WARNING, ERROR, CRITICAL)
 - **ENABLE_COMMERCIAL_DETECTION**: Set exactly `true` to enable automatic commercial detection after recordings. `false`, an empty value, or an unset variable leaves it disabled (default: `false`). Uses [`comskip`](https://github.com/erikkaashoek/Comskip), already installed in this image
-- **SINGLE_FILE_RECORDINGS**: Set exactly `true` to merge each finished recording into one `index.ts` file, with a playlist for playback (default: `false`). Merging briefly needs twice the recording’s disk space. Existing recordings are unchanged
+- **SINGLE_FILE_RECORDINGS**: Set exactly `true` to merge each finished recording into one video file and keep its playlist for playback (default: `false`). Most recordings use `index.ts`. Formats such as AV1 use `index.mp4`. Merging briefly needs twice the recording’s disk space. Existing recordings are unchanged
 - **PASSWORD**: (optional) Passes the complete value as one `--password` argument to `uhf-server`, including values containing spaces or shell-sensitive characters
 
 `ENABLE_COMMERCIAL_DETECTION`, `SINGLE_FILE_RECORDINGS`, and `PASSWORD` are passed through by Compose and can be set in three ways. For the other optional variables, first uncomment their entries in `docker-compose.yml`:

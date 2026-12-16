@@ -14,7 +14,8 @@
 #### Upstream Features and Fixes
 - Live recordings retry until their scheduled end and detect frozen video after 30 seconds. Completed recordings can contain gaps after an interruption
 - The server keeps captured video playable if the disk fills up and can resume the same recording after a restart
-- Fixed AV1 recording over HLS, duplicate connections to live channels and repeated recording of short catch-up streams
+- AV1 streams over HLS now use fragmented MP4. With `SINGLE_FILE_RECORDINGS=true`, the merged video is `index.mp4`
+- Fixed duplicate connections to live channels and repeated recording of short catch-up streams
 - Improved playback during interruptions and file merging. Downloads now report missing segments
 
 #### Upgrade Notes
