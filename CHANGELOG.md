@@ -5,6 +5,22 @@
 - Archive Docker Hub pull counts daily and display their history on the traffic dashboard.
 
 <!-- Add your changes below. Most recent at the top. -->
+## Version 2.3.0 – 2026-12-16
+
+#### Docker Image Changes
+- Updated [UHF Server to 2.3.0](https://github.com/swapplications/uhf-server-dist/releases/tag/2.3.0) and FFmpeg to `7.1.6` on Debian 13 slim for amd64 and arm64
+- Updated the Compose image to `solidpixel/uhf-server:uhf-2.3.0-ffmpeg7.1.6-d1`
+
+#### Upstream Features and Fixes
+- Live recordings retry until their scheduled end and detect frozen video after 30 seconds. Completed recordings can contain gaps after an interruption
+- The server keeps captured video playable if the disk fills up and can resume the same recording after a restart
+- AV1 streams over HLS now use fragmented MP4. With `SINGLE_FILE_RECORDINGS=true`, the merged video is `index.mp4`
+- Fixed duplicate connections to live channels and repeated recording of short catch-up streams
+- Improved playback during interruptions and file merging. Downloads now report missing segments
+
+#### Upgrade Notes
+- Wait for active recordings to finish and back up the database and recordings before recreating the container
+
 ## Version 2.2.1 – 2026-10-18
 
 #### Docker Image Changes
